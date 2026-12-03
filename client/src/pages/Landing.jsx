@@ -243,7 +243,7 @@ const Landing = () => {
           <div className="df-rise">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#907cff]/25 bg-[#907cff]/10 px-3 py-1 text-[11px] font-medium text-[#c0adff]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#907cff] df-dot-live" />
-              Final year project · MERN + AI
+              AI-native developer workspace
             </span>
 
             <h1 className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
@@ -712,7 +712,7 @@ const Landing = () => {
               <Logo />
               <p className="mt-3 text-sm leading-relaxed text-zinc-500">
                 A project-aware developer workspace with a grounded AI assistant.
-                Built as a final year academic project.
+                Built for developers who ship.
               </p>
             </div>
 
@@ -771,7 +771,7 @@ const Landing = () => {
           </div>
 
           <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-zinc-600 sm:flex-row">
-            <p>© {new Date().getFullYear()} DevFlow AI · Final year project</p>
+            <p>© {new Date().getFullYear()} DevFlow AI · All rights reserved</p>
             <p>MERN + AI · React 19 · Express 5 · MongoDB</p>
           </div>
         </div>

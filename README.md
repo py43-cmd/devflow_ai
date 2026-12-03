@@ -8,7 +8,7 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
-Final year project · MERN + AI · [Repository](https://github.com/py43-cmd/devflow_ai)
+MERN + AI · [Repository](https://github.com/py43-cmd/devflow_ai)
 
 ---
 
@@ -407,11 +407,10 @@ Honest scope notes — these are deliberate and documented, not hidden:
 - **Repository/codebase indexing is unfinished.** Code in `server/src/services/codebase/` (zip ingest, symbol graph, request-flow tracing) is not mounted on any route and has no UI.
 - **Free-tier AI quotas are real.** Provider rate limits can surface as `502`; the app handles them cleanly but cannot remove them.
 - **Retrieval is in-application.** Chunks are loaded per project and scored in Node. Fine for small knowledge bases; a production system would use Atlas Vector Search or a dedicated vector database.
-- **Not deployed.** The project runs locally; there is no hosted demo.
 - **No CI yet.** Tests are run manually via `npm test`.
 - **AI output is advisory.** Reviews and analyses are suggestions, not authoritative results.
 
-Potential next steps: finish the codebase module, add a GitHub Actions workflow, add per-user AI rate limiting, and deploy the API + client.
+Potential next steps: finish the codebase module, add a GitHub Actions workflow, and add per-user AI rate limiting.
 
 ---
 
@@ -419,11 +418,11 @@ Potential next steps: finish the codebase module, add a GitHub Actions workflow,
 
 | Document | Contents |
 | --- | --- |
-| [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) | Full academic report: requirements, architecture, data model, RAG design, testing, limitations |
-| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | Timed 5–7 minute demo walkthrough with failure fallbacks |
-| [`docs/VIVA_QA.md`](docs/VIVA_QA.md) | Examiner questions with answers and key numbers |
+| [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) | Full product report: requirements, architecture, data model, RAG design, testing, limitations |
+| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | Timed 5–7 minute product walkthrough with failure fallbacks |
+| [`docs/VIVA_QA.md`](docs/VIVA_QA.md) | Design Q&A with answers and key numbers |
 | [`docs/DevFlow_AI_Interview_Prep.pdf`](docs/DevFlow_AI_Interview_Prep.pdf) | Printable 24-page interview guide: briefs, stack rationale, 40 Q&A, 12 scenarios, cheat sheet |
-| [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md) | Submission-day plan, safety pass, and packaging |
+| [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md) | Launch-day plan, safety pass, and packaging |
 
 ---
 
@@ -443,6 +442,4 @@ Potential next steps: finish the codebase module, add a GitHub Actions workflow,
 
 ## License
 
-ISC (see `server/package.json`). Use and extend for learning and evaluation.
-
-This project was built as a **final year academic project**. It is not a hosted SaaS.
+ISC (see `server/package.json`).

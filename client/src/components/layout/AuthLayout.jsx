@@ -142,7 +142,7 @@ const AuthLayout = ({ title, subtitle, children, footer }) => {
         </div>
 
         <p className="mt-6 text-center text-xs text-zinc-600">
-          DevFlow AI · Final year academic project · Not a hosted SaaS
+          DevFlow AI · Project-aware AI workspace
         </p>
       </div>
     </div>

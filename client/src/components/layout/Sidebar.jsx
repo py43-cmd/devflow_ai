@@ -220,7 +220,7 @@ const Sidebar = ({ isOpen, onClose }) => {
             Log out
           </button>
           <p className="mt-3 text-center text-[10px] uppercase tracking-[0.22em] text-zinc-600">
-            v1.0 · Final year build
+            v1.0 · Production
           </p>
         </div>
       </aside>
