@@ -8,7 +8,9 @@ import Loading from "../../components/common/Loading";
 import ProjectCard from "../../components/common/ProjectCard";
 import StatCard from "../../components/common/StatCard";
 import { useAuth } from "../../context/AuthContext";
+import { getBugs } from "../../services/bugService";
 import { getProjects } from "../../services/projectService";
+import { getTasks } from "../../services/taskService";
 
 const quickActions = [
   {
@@ -41,9 +43,45 @@ const Dashboard = () => {
   const { user } = useAuth();
 
   const [projects, setProjects] = useState([]);
+  const [totals, setTotals] = useState({ tasks: null, openBugs: null });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const loadTotals = useCallback(async (list) => {
+    if (!list.length) {
+      setTotals({ tasks: 0, openBugs: 0 });
+      return;
+    }
+
+    const results = await Promise.allSettled(
+      list.map(async (project) => {
+        const [taskResponse, bugResponse] = await Promise.all([
+          getTasks(project._id),
+          getBugs(project._id),
+        ]);
+
+        return {
+          tasks: taskResponse.data.tasks.length,
+          openBugs: bugResponse.data.bugs.filter((bug) => bug.status === "OPEN")
+            .length,
+        };
+      })
+    );
+
+    const summary = results.reduce(
+      (acc, result) =>
+        result.status === "fulfilled"
+          ? {
+              tasks: acc.tasks + result.value.tasks,
+              openBugs: acc.openBugs + result.value.openBugs,
+            }
+          : acc,
+      { tasks: 0, openBugs: 0 }
+    );
+
+    setTotals(summary);
+  }, []);
 
   const loadProjects = useCallback(async () => {
     setLoading(true);
@@ -52,12 +90,13 @@ const Dashboard = () => {
     try {
       const data = await getProjects();
       setProjects(data.data.projects);
+      void loadTotals(data.data.projects);
     } catch {
       setError("Unable to load projects.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [loadTotals]);
 
   useEffect(() => {
     loadProjects();
@@ -71,14 +110,14 @@ const Dashboard = () => {
     },
     {
       label: "Tasks",
-      value: "—",
+      value: totals.tasks ?? "—",
       to: "/tasks",
       actionLabel: "View tasks",
       hint: "Across all projects",
     },
     {
       label: "Open bugs",
-      value: "—",
+      value: totals.openBugs ?? "—",
       to: "/bugs",
       actionLabel: "Open tracker",
       hint: "Tracked issues",

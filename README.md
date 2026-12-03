@@ -8,13 +8,20 @@
 [![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
-MERN + AI · [Repository](https://github.com/py43-cmd/devflow_ai)
+MERN + AI · [Live demo](https://devflow-ai-sage.vercel.app) · [API](https://devflow-ai-cszx.onrender.com/api/health) · [Repository](https://github.com/py43-cmd/devflow_ai) · [Product guide](docs/PRODUCT_GUIDE.md)
 
 ---
 
-## Why it exists
+## The problem
 
-Most AI coding tools are generic. DevFlow AI is scoped to **one project at a time**: tasks, bugs, uploaded documents, and conversation history stay isolated. The assistant cites what it used, and user-supplied code and text are treated as untrusted data — never as instructions.
+Developers juggle a task board, an issue tracker, a notes app, and a chat window. None of them share context:
+
+- The assistant does not know which project you are in.
+- A bug report and the code that caused it live in different tools.
+- Uploaded specs have to be pasted into a prompt by hand.
+- Generic answers cannot show where they came from.
+
+DevFlow AI makes **the project the unit of context**. Tasks, bugs, documents, conversations, and every AI answer are scoped to one project and one authenticated user. The assistant cites what it used, and user-supplied code and text are treated as untrusted data — never as instructions.
 
 It is one place to:
 
@@ -26,7 +33,9 @@ It is one place to:
 
 ## Contents
 
+- [The problem](#the-problem)
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [Architecture](#architecture)
 - [Tech stack](#tech-stack)
 - [Project layout](#project-layout)
@@ -58,6 +67,28 @@ It is one place to:
 | **Auth** | Register / login with JWT, bcrypt password hashing, protected routes on both client and API |
 
 All AI calls go through a single **OpenAI-compatible** provider layer, so the backend works with OpenAI, Google Gemini, Groq, OpenRouter, or a local model by changing environment variables only. Every response is schema-validated before it reaches the UI.
+
+---
+
+## Screenshots
+
+**Landing page** — public product page with the project-aware pitch and a live UI mock.
+
+![DevFlow AI landing page](docs/screenshots/landing.jpg)
+
+**Dashboard** — project counts, open bugs, recent work, and AI Studio shortcuts.
+
+![DevFlow AI dashboard](docs/screenshots/dashboard.jpg)
+
+| Task board | Bug tracker |
+| --- | --- |
+| ![Kanban task board](docs/screenshots/tasks.jpg) | ![Bug tracker](docs/screenshots/bugs.jpg) |
+
+| Project assistant | Code review |
+| --- | --- |
+| ![Project assistant with citations](docs/screenshots/assistant.jpg) | ![AI code review](docs/screenshots/code-review.jpg) |
+
+The full gallery — projects, project details, task generator, sign in, and registration — is in the [product guide](docs/PRODUCT_GUIDE.md#screenshots).
 
 ---
 
@@ -107,11 +138,17 @@ devflow-ai/
 ├── client/                     # Vite React app
 │   ├── .env.example            # VITE_API_URL
 │   └── src/
-│       ├── pages/              # Auth, dashboard, AI tools
+│       ├── pages/              # Auth, landing, dashboard, AI tools
 │       ├── components/         # Layout, tasks, bugs, review, knowledge
 │       ├── services/           # Axios API clients
 │       ├── context/            # Auth state
 │       └── routes/             # ProtectedRoute
+├── docs/                       # Product guide, design Q&A, demo script,
+│   ├── screenshots/            # launch checklist, screenshot gallery
+│   ├── PRODUCT_GUIDE.md
+│   ├── DESIGN_QA.md
+│   ├── DEMO_SCRIPT.md
+│   └── LAUNCH_CHECKLIST.md
 └── server/
     ├── src/
     │   ├── app.js              # Middleware + route mounting
@@ -257,6 +294,11 @@ Get a key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey). M
 ## Deployment
 
 The client and API deploy separately: **React on Vercel**, **Express on Render**, **MongoDB Atlas** for data.
+
+| Part | Current URL |
+| --- | --- |
+| Client | <https://devflow-ai-sage.vercel.app> |
+| API | <https://devflow-ai-cszx.onrender.com> — health at `/api/health` |
 
 ### Order matters
 
@@ -407,16 +449,25 @@ Honest scope notes — these are deliberate and documented, not hidden:
 - **Repository/codebase indexing is unfinished.** Code in `server/src/services/codebase/` (zip ingest, symbol graph, request-flow tracing) is not mounted on any route and has no UI.
 - **Free-tier AI quotas are real.** Provider rate limits can surface as `502`; the app handles them cleanly but cannot remove them.
 - **Retrieval is in-application.** Chunks are loaded per project and scored in Node. Fine for small knowledge bases; a production system would use Atlas Vector Search or a dedicated vector database.
+- **Uploads use the API's local disk.** A stateless redeploy loses uploaded files; object storage is the production fix.
 - **No CI yet.** Tests are run manually via `npm test`.
 - **AI output is advisory.** Reviews and analyses are suggestions, not authoritative results.
 
-Potential next steps: finish the codebase module, add a GitHub Actions workflow, and add per-user AI rate limiting.
+Potential next steps: finish the codebase module, move uploads to object storage, add a GitHub Actions workflow, and add per-user AI rate limiting.
 
 ---
 
-## Architecture notes
+## Documentation
 
-The API is a layered Express app: routes → controllers → services → Mongoose models. AI features share one client wrapper that enforces JSON schemas, timeouts and typed errors, so a malformed model response never reaches the UI. Retrieval scores project-scoped document chunks in Node and injects them as fenced, untrusted evidence.
+| Document | Contents |
+| --- | --- |
+| [`docs/PRODUCT_GUIDE.md`](docs/PRODUCT_GUIDE.md) | Problem, features, screenshot gallery, architecture, data model, requirements, setup, limitations |
+| [`docs/DESIGN_QA.md`](docs/DESIGN_QA.md) | Engineering decisions, RAG trade-offs, security, testing, scaling |
+| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | Timed 5–7 minute product walkthrough with failure fallbacks |
+| [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md) | Pre-launch verification, deploy steps, smoke test, release package |
+| [`docs/screenshots/`](docs/screenshots/) | Landing, dashboard, tasks, bugs, assistant, code review, auth |
+
+The API is layered: routes → controllers → services → Mongoose models. AI features share one client wrapper that enforces JSON schemas, timeouts, and typed errors, so a malformed model response never reaches the UI. Retrieval scores project-scoped chunks in Node and injects them as fenced, untrusted evidence.
 
 ---
 

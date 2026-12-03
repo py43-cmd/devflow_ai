@@ -17,9 +17,15 @@ app.use(helmet());
 // Allowed browser origins. Local development works out of the box; deployed
 // frontends are added with a comma-separated CLIENT_ORIGINS variable, for
 // example: CLIENT_ORIGINS=https://devflow-ai.vercel.app
-// A leading wildcard is supported for preview deployments:
+// A wildcard is supported for preview deployments:
 //   https://*.vercel.app
-const DEFAULT_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"];
+// The production client is always allowed so a missing env value cannot take
+// the deployed app offline.
+const DEFAULT_ORIGINS = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://devflow-ai-sage.vercel.app",
+];
 
 const parseOrigins = (value) =>
   (value || "")
