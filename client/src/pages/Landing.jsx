@@ -1,5 +1,8 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import CountUp from "../components/common/CountUp";
+import Reveal from "../components/common/Reveal";
 import { useAuth } from "../context/AuthContext";
 
 const iconProps = {
@@ -111,6 +114,15 @@ const stats = [
   { value: "0", label: "keys in the browser" },
 ];
 
+const techStack = [
+  "React 19",
+  "Vite",
+  "Express 5",
+  "MongoDB",
+  "Tailwind 4",
+  "OpenAI-compatible",
+];
+
 const Logo = ({ compact = false }) => (
   <span className="flex items-center gap-2.5">
     <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[linear-gradient(140deg,#907cff,#6a36fb_60%,#cb7bff)] text-[11px] font-bold tracking-wide text-white shadow-[0_12px_30px_-12px_rgba(106,54,251,0.9)]">
@@ -130,6 +142,26 @@ const Logo = ({ compact = false }) => (
 
 const Landing = () => {
   const { user } = useAuth();
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      setProgress(max > 0 ? (doc.scrollTop / max) * 100 : 0);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const handleSpotlight = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  };
 
   return (
     <div className="relative overflow-x-hidden text-zinc-200">
@@ -139,6 +171,14 @@ const Landing = () => {
         <div className="absolute -top-56 left-[6%] h-[520px] w-[520px] rounded-full bg-[#6a36fb]/20 blur-[160px] animate-df-drift" />
         <div className="absolute -top-24 right-[0%] h-[420px] w-[420px] rounded-full bg-[#907cff]/16 blur-[150px] animate-df-drift [animation-delay:-9s]" />
         <div className="absolute top-[55%] left-[45%] h-[420px] w-[620px] rounded-full bg-[#cb7bff]/7 blur-[170px]" />
+      </div>
+
+      {/* Scroll progress */}
+      <div className="fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent">
+        <div
+          className="h-full bg-[linear-gradient(90deg,#907cff,#6a36fb,#cb7bff)] shadow-[0_0_12px_rgba(144,124,255,0.7)] transition-[width] duration-150 ease-out"
+          style={{ width: `${progress}%` }}
+        />
       </div>
 
       {/* Nav */}
@@ -173,7 +213,7 @@ const Landing = () => {
             {user ? (
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(100deg,#907cff,#6a36fb_58%,#8a5afc)] px-4 py-2 text-sm font-semibold text-white shadow-[0_14px_36px_-16px_rgba(106,54,251,0.95)] ring-1 ring-white/15 transition hover:brightness-110"
+                className="df-shine inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(100deg,#907cff,#6a36fb_58%,#8a5afc)] px-4 py-2 text-sm font-semibold text-white shadow-[0_14px_36px_-16px_rgba(106,54,251,0.95)] ring-1 ring-white/15 transition hover:brightness-110"
               >
                 Open dashboard <span aria-hidden="true">→</span>
               </Link>
@@ -187,7 +227,7 @@ const Landing = () => {
                 </Link>
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(100deg,#907cff,#6a36fb_58%,#8a5afc)] px-4 py-2 text-sm font-semibold text-white shadow-[0_14px_36px_-16px_rgba(106,54,251,0.95)] ring-1 ring-white/15 transition hover:brightness-110"
+                  className="df-shine inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(100deg,#907cff,#6a36fb_58%,#8a5afc)] px-4 py-2 text-sm font-semibold text-white shadow-[0_14px_36px_-16px_rgba(106,54,251,0.95)] ring-1 ring-white/15 transition hover:brightness-110"
                 >
                   Get started <span aria-hidden="true">→</span>
                 </Link>
@@ -210,7 +250,7 @@ const Landing = () => {
               Plan. Review.
               <br />
               Document.{" "}
-              <span className="df-text-gradient">With an AI that knows the project.</span>
+              <span className="df-text-gradient df-shimmer-text">With an AI that knows the project.</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400">
@@ -222,7 +262,7 @@ const Landing = () => {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to={user ? "/dashboard" : "/register"}
-                className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(100deg,#907cff,#6a36fb_58%,#8a5afc)] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_-18px_rgba(106,54,251,0.95)] ring-1 ring-white/15 transition hover:brightness-110"
+                className="df-shine inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(100deg,#907cff,#6a36fb_58%,#8a5afc)] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_-18px_rgba(106,54,251,0.95)] ring-1 ring-white/15 transition hover:brightness-110"
               >
                 {user ? "Open dashboard" : "Start building free"}
                 <span aria-hidden="true">→</span>
@@ -250,7 +290,7 @@ const Landing = () => {
 
           {/* Product mock */}
           <div className="df-rise df-rise-2 relative">
-            <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(60%_60%_at_50%_30%,rgba(106,54,251,0.35),transparent_70%)] blur-2xl" />
+            <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-[radial-gradient(60%_60%_at_50%_30%,rgba(106,54,251,0.35),transparent_70%)] blur-2xl animate-df-drift" />
 
             <div className="df-card df-ring relative overflow-hidden rounded-2xl p-2 shadow-[0_60px_160px_-60px_rgba(0,0,0,1)]">
               {/* Browser chrome */}
@@ -393,21 +433,31 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Stack strip */}
-      <div className="border-y border-white/[0.06] bg-white/[0.01] px-4 py-6 sm:px-6 lg:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 sm:flex-row sm:justify-between">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-600">
-            Built on a stack you can read
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-zinc-500">
-            {["React 19", "Vite", "Express 5", "MongoDB", "Tailwind 4", "OpenAI-compatible"].map(
-              (tech) => (
-                <span key={tech} className="flex items-center gap-1.5">
-                  <span className="h-1 w-1 rounded-full bg-[#907cff]/60" />
-                  {tech}
-                </span>
-              )
-            )}
+      {/* Stack marquee */}
+      <div className="border-y border-white/[0.06] bg-white/[0.01] py-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <p className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-600">
+              Built on a stack you can read
+            </p>
+            <div className="df-marquee-mask relative w-full overflow-hidden">
+              <div className="df-marquee items-center text-sm text-zinc-500">
+                {[0, 1].map((copy) => (
+                  <div
+                    key={copy}
+                    aria-hidden={copy === 1}
+                    className="flex shrink-0 items-center gap-8 pr-8"
+                  >
+                    {techStack.map((tech) => (
+                      <span key={tech} className="flex items-center gap-2">
+                        <span className="h-1 w-1 rounded-full bg-[#907cff]/60" />
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -418,7 +468,7 @@ const Landing = () => {
         className="scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28 lg:px-10"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#b8a7ff]/80">
               Everything in one place
             </p>
@@ -430,14 +480,15 @@ const Landing = () => {
               Stop stitching together five tools and a chat window. DevFlow keeps
               the project context attached to every action.
             </p>
-          </div>
+          </Reveal>
 
           <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature) => (
-              <div
-                key={feature.title}
-                className="df-card df-card-interactive group p-5"
-              >
+            {features.map((feature, index) => (
+              <Reveal key={feature.title} delay={index * 70} className="h-full">
+                <div
+                  className="df-card df-card-interactive df-spotlight group h-full p-5"
+                  onMouseMove={handleSpotlight}
+                >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#907cff]/25 bg-[linear-gradient(140deg,rgba(144,124,255,0.18),rgba(106,54,251,0.08))] text-[#c0adff] transition group-hover:border-[#907cff]/50">
                   {feature.icon}
                 </span>
@@ -447,7 +498,8 @@ const Landing = () => {
                 <p className="mt-2 text-sm leading-relaxed text-zinc-500">
                   {feature.body}
                 </p>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -459,7 +511,7 @@ const Landing = () => {
         className="scroll-mt-24 border-y border-white/[0.06] bg-white/[0.01] px-4 py-20 sm:px-6 sm:py-28 lg:px-10"
       >
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-2xl">
+          <Reveal className="max-w-2xl">
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#b8a7ff]/80">
               How it works
             </p>
@@ -471,12 +523,13 @@ const Landing = () => {
               The assistant is only as good as what it can see. DevFlow makes the
               project the unit of context.
             </p>
-          </div>
+          </Reveal>
 
           <div className="relative mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="pointer-events-none absolute left-0 right-0 top-8 hidden h-px bg-gradient-to-r from-transparent via-[#907cff]/30 to-transparent md:block" />
-            {steps.map((step) => (
-              <div key={step.number} className="df-card relative p-6">
+            {steps.map((step, index) => (
+              <Reveal key={step.number} delay={index * 90}>
+                <div className="df-card relative h-full p-6">
                 <span className="font-display text-4xl font-semibold text-white/[0.08]">
                   {step.number}
                 </span>
@@ -486,7 +539,8 @@ const Landing = () => {
                 <p className="mt-2 text-sm leading-relaxed text-zinc-500">
                   {step.body}
                 </p>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -498,7 +552,7 @@ const Landing = () => {
         className="scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28 lg:px-10"
       >
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-          <div>
+          <Reveal>
             <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#b8a7ff]/80">
               Built to stay reliable
             </p>
@@ -526,10 +580,13 @@ const Landing = () => {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 df-dot-live" />
               Works with OpenAI, Gemini, Groq, OpenRouter or a local model
             </div>
-          </div>
+          </Reveal>
 
           {/* Terminal card */}
-          <div className="df-card df-ring relative overflow-hidden rounded-2xl">
+          <Reveal
+            delay={120}
+            className="df-card df-ring relative overflow-hidden rounded-2xl"
+          >
             <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
               <span className="h-2 w-2 rounded-full bg-red-400/70" />
               <span className="h-2 w-2 rounded-full bg-amber-400/70" />
@@ -580,7 +637,10 @@ const Landing = () => {
                   {" }"}
                 </p>
                 <p className="pl-4 text-zinc-400">]</p>
-                <p className="text-zinc-600">{"}"}</p>
+                <p className="text-zinc-600">
+                  {"}"}
+                  <span className="df-caret" />
+                </p>
               </div>
 
               <div className="flex items-center gap-2 rounded-lg border border-white/[0.06] bg-black/30 px-3 py-2 text-[10px] text-zinc-500">
@@ -588,29 +648,29 @@ const Landing = () => {
                 Validated · scoped to project · no prompt leaks
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Stats */}
       <section className="border-y border-white/[0.06] bg-white/[0.01] px-4 py-12 sm:px-6 lg:px-10">
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-6 sm:grid-cols-4">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center">
+          {stats.map((stat, index) => (
+            <Reveal key={stat.label} delay={index * 80} className="text-center">
               <p className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                {stat.value}
+                <CountUp end={Number(stat.value)} />
               </p>
               <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-zinc-500">
                 {stat.label}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* Final CTA */}
       <section className="px-4 py-20 sm:px-6 sm:py-28 lg:px-10">
-        <div className="df-hero df-ring relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-white/[0.07] px-6 py-14 text-center shadow-[0_60px_160px_-80px_rgba(106,54,251,0.9)] sm:px-12">
+        <Reveal className="df-hero df-ring relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-white/[0.07] px-6 py-14 text-center shadow-[0_60px_160px_-80px_rgba(106,54,251,0.9)] sm:px-12">
           <div className="pointer-events-none absolute inset-0 df-dots opacity-25" />
           <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-[#907cff]/25 blur-[110px]" />
           <div className="relative">
@@ -628,7 +688,7 @@ const Landing = () => {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to={user ? "/dashboard" : "/register"}
-                className="inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(100deg,#907cff,#6a36fb_58%,#8a5afc)] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_-18px_rgba(106,54,251,0.95)] ring-1 ring-white/15 transition hover:brightness-110"
+                className="df-shine inline-flex items-center gap-2 rounded-xl bg-[linear-gradient(100deg,#907cff,#6a36fb_58%,#8a5afc)] px-5 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_-18px_rgba(106,54,251,0.95)] ring-1 ring-white/15 transition hover:brightness-110"
               >
                 {user ? "Open dashboard" : "Create your account"}
                 <span aria-hidden="true">→</span>
@@ -641,7 +701,7 @@ const Landing = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Footer */}
