@@ -79,15 +79,16 @@ A demo should never show an empty screen.
 ### Client — Vercel
 
 - [ ] Root directory `client`; framework Vite; build `npm run build`; output `dist`
-- [ ] `VITE_API_URL=https://<api-host>/api`
+- [ ] `client/vercel.json` rewrites `/api/:path*` to the Render API and falls back to `index.html`
+- [ ] `destination` in that rewrite matches the current Render host
 - [ ] Root domain loads the landing page, not a login redirect
 - [ ] Deep link refresh works (`/dashboard`, `/projects`)
 
-### Close the CORS loop
+### API reachability
 
-- [ ] Add the Vercel production domain to `CLIENT_ORIGINS` on Render
-- [ ] Add `https://*.vercel.app` if preview deployments should work
-- [ ] Redeploy the API after changing env
+- [ ] `https://<client-domain>/api/health` returns `{"success":true,...}` (proves the proxy works)
+- [ ] Browser devtools shows API calls to the **client** origin under `/api`, not the Render host
+- [ ] No CORS errors in the console after register/login
 
 ### Smoke test the deployment
 

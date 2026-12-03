@@ -347,19 +347,25 @@ Verify: `https://<your-service>.onrender.com/api/health` should return `{"succes
 | Framework Preset | Vite |
 | Build Command | `npm run build` |
 | Output Directory | `dist` |
-| Environment Variable | `VITE_API_URL=https://<your-service>.onrender.com/api` |
 
-`client/vercel.json` rewrites all paths to `index.html` so React Router deep links work on refresh.
+`client/vercel.json` does two things:
 
-### 4. Close the CORS loop
+1. Rewrites `/api/:path*` to the Render API, so the browser calls the same origin and **never triggers a CORS preflight**.
+2. Falls back to `index.html` so React Router deep links work on refresh.
 
-After Vercel gives you a domain, set it on Render and redeploy the API:
+Because of the proxy, `VITE_API_URL` is optional in production. If you point the rewrite at a different API host, update `destination` in `client/vercel.json`.
+
+> Local development still uses `VITE_API_URL` (or the default `http://localhost:5000/api`) because the Vercel proxy does not exist there.
+
+### 4. CORS (only needed for direct API calls)
+
+With the Vercel proxy in place, the deployed client is same-origin and CORS is not involved. If you call the Render API directly from another browser origin, add it and redeploy:
 
 ```env
 CLIENT_ORIGINS=https://your-app.vercel.app,https://*.vercel.app
 ```
 
-Without this, the browser blocks the request with a CORS error even though the API itself is healthy.
+`server/src/app.js` also allows the production client by default, so a missing env value cannot take the app offline.
 
 ### Free-tier realities
 

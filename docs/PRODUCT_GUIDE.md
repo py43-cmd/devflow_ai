@@ -275,11 +275,13 @@ The client and API deploy separately.
 
 | Part | Host | Key settings |
 | --- | --- | --- |
-| Client | Vercel | Root `client`, build `npm run build`, output `dist`, env `VITE_API_URL` |
+| Client | Vercel | Root `client`, build `npm run build`, output `dist`; `/api/*` proxied to Render via `client/vercel.json` |
 | API | Render | Root `server`, build `npm install`, start `npm start`, health `/api/health` |
 | Data | MongoDB Atlas | Allow `0.0.0.0/0`; copy the SRV connection string |
 
-Deploy order: **Atlas → Render → Vercel → add the Vercel domain to `CLIENT_ORIGINS` on Render and redeploy.**
+The Vercel rewrite makes browser API calls same-origin, which removes the CORS preflight from the deployed path. Local development still uses `VITE_API_URL` or the default `http://localhost:5000/api`.
+
+Deploy order: **Atlas → Render → Vercel**. If you call the API directly from another origin, also add it to `CLIENT_ORIGINS` on Render and redeploy.
 
 Do not set `PORT` on Render; it is injected. See [README](../README.md#deployment) for the step-by-step checklist.
 
