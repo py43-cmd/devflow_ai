@@ -78,7 +78,7 @@ const Login = () => {
         <button
           type="submit"
           disabled={submitting}
-          className="relative w-full overflow-hidden rounded-lg bg-gradient-to-r from-indigo-500 via-indigo-600 to-violet-500 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-indigo-400/60 disabled:cursor-not-allowed disabled:opacity-70"
+          className="relative w-full overflow-hidden rounded-xl bg-[linear-gradient(100deg,#907cff,#6a36fb_58%,#8a5afc)] px-4 py-3 text-sm font-semibold text-white shadow-[0_18px_45px_-18px_rgba(106,54,251,0.95)] ring-1 ring-white/15 transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-[#907cff]/50 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <span className="relative z-10">{submitting ? "Signing in..." : "Sign In"}</span>
           <span className="absolute inset-0 bg-[radial-gradient(120%_120%_at_50%_0%,rgba(255,255,255,0.25),transparent)]" />

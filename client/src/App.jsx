@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import DashboardLayout from "./components/layout/DashboardLayout";
@@ -16,10 +17,25 @@ import TaskGenerator from "./pages/dashboard/TaskGenerator";
 import Tasks from "./pages/dashboard/Tasks";
 import ProtectedRoute from "./routes/ProtectedRoute";
 
+const Landing = lazy(() => import("./pages/Landing"));
+
 const App = () => {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route
+        path="/"
+        element={
+          <Suspense
+            fallback={
+              <div className="flex min-h-screen items-center justify-center bg-[#050507] text-sm text-zinc-500">
+                Loading DevFlow AI...
+              </div>
+            }
+          >
+            <Landing />
+          </Suspense>
+        }
+      />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 

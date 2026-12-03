@@ -12,7 +12,10 @@ const TextField = ({
 }) => {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-zinc-300">
+      <label
+        htmlFor={id}
+        className="block text-xs font-medium uppercase tracking-[0.12em] text-zinc-400"
+      >
         {label}
       </label>
       <input
@@ -26,7 +29,7 @@ const TextField = ({
         required={required}
         minLength={minLength}
         inputMode={inputMode}
-        className="w-full rounded-lg border border-zinc-700/60 bg-zinc-950/70 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-indigo-500/80 focus:ring-2 focus:ring-indigo-500/40"
+        className="df-input"
       />
     </div>
   );

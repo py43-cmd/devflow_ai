@@ -47,27 +47,51 @@ const Projects = () => {
   }, [projects, search]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="space-y-7">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-zinc-50">
+          <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500">
+            <span className="h-1 w-1 rounded-full bg-[#907cff]" />
+            Workspace
+          </p>
+          <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-white">
             Projects
           </h2>
-          <p className="mt-1 text-sm text-zinc-400">
-            Manage your development projects.
+          <p className="mt-1 text-sm text-zinc-500">
+            Manage your development projects and their AI context.
           </p>
         </div>
-        <Button onClick={() => setIsModalOpen(true)}>+ New Project</Button>
+        <Button onClick={() => setIsModalOpen(true)}>
+          <span aria-hidden="true" className="text-base leading-none">
+            +
+          </span>
+          New Project
+        </Button>
       </div>
 
       {projects.length > 0 ? (
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search projects..."
-          className="w-full max-w-sm rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
-        />
+        <div className="relative w-full max-w-sm">
+          <svg
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search projects..."
+            className="df-input pl-10"
+          />
+        </div>
       ) : null}
 
       <section>

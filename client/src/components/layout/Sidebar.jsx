@@ -74,16 +74,25 @@ const icons = {
   ),
 };
 
-const navItems = [
-  { label: "Dashboard", to: "/dashboard", icon: icons.dashboard },
-  { label: "Projects", to: "/projects", icon: icons.projects },
-  { label: "Tasks", to: "/tasks", icon: icons.tasks },
-  { label: "Bugs", to: "/bugs", icon: icons.bugs },
-  { label: "Code Review", to: "/code-review", icon: icons.codeReview },
-  { label: "Documentation", to: "/documentation", icon: icons.documentation },
-  { label: "Task Generator", to: "/task-generator", icon: icons.taskGenerator },
-  { label: "AI Assistant", to: "/ai-assistant", icon: icons.ai },
-  { label: "Settings", icon: icons.settings, disabled: true },
+const navGroups = [
+  {
+    label: "Workspace",
+    items: [
+      { label: "Dashboard", to: "/dashboard", icon: icons.dashboard },
+      { label: "Projects", to: "/projects", icon: icons.projects },
+      { label: "Tasks", to: "/tasks", icon: icons.tasks },
+      { label: "Bugs", to: "/bugs", icon: icons.bugs },
+    ],
+  },
+  {
+    label: "AI Studio",
+    items: [
+      { label: "Code Review", to: "/code-review", icon: icons.codeReview },
+      { label: "Documentation", to: "/documentation", icon: icons.documentation },
+      { label: "Task Generator", to: "/task-generator", icon: icons.taskGenerator },
+      { label: "AI Assistant", to: "/ai-assistant", icon: icons.ai },
+    ],
+  },
 ];
 
 const Sidebar = ({ isOpen, onClose }) => {
@@ -99,85 +108,120 @@ const Sidebar = ({ isOpen, onClose }) => {
     <>
       {isOpen ? (
         <div
-          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/70 backdrop-blur-sm lg:hidden"
           onClick={onClose}
           aria-hidden="true"
         />
       ) : null}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-zinc-800 bg-zinc-950 transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-white/[0.06] bg-[#08080b]/90 backdrop-blur-2xl transition-transform duration-200 lg:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center gap-3 border-b border-zinc-800 px-4 py-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sm font-bold text-zinc-900">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(80%_100%_at_50%_0%,rgba(144,124,255,0.16),transparent_70%)]" />
+
+        <div className="relative flex items-center gap-3 px-5 py-5">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[linear-gradient(140deg,#907cff,#6a36fb_60%,#cb7bff)] text-sm font-bold tracking-wide text-white shadow-[0_12px_30px_-12px_rgba(106,54,251,0.9)]">
             DF
+            <span className="absolute inset-0 rounded-xl ring-1 ring-white/25" />
           </span>
           <div className="leading-tight">
-            <p className="text-sm font-semibold tracking-tight text-zinc-100">
-              DEVFLOW
+            <p className="font-display text-[15px] font-semibold tracking-tight text-white">
+              DevFlow
+              <span className="ml-1.5 rounded-md border border-[#907cff]/30 bg-[#907cff]/10 px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-[0.18em] text-[#c0adff]">
+                AI
+              </span>
             </p>
-            <p className="text-xs font-medium tracking-[0.2em] text-indigo-400">
-              AI
+            <p className="mt-0.5 text-[11px] text-zinc-500">
+              Project-aware workspace
             </p>
           </div>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-          {navItems.map((item) =>
-            item.disabled ? (
-              <div
-                key={item.label}
-                className="flex cursor-not-allowed items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-zinc-600"
-              >
-                <span className="flex items-center gap-3">
-                  {item.icon}
-                  {item.label}
-                </span>
-                <span className="rounded-full border border-zinc-800 px-2 py-0.5 text-[10px] tracking-wide text-zinc-600">
-                  SOON
-                </span>
+        <nav className="relative flex-1 space-y-6 overflow-y-auto px-3 py-4">
+          {navGroups.map((group) => (
+            <div key={group.label}>
+              <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-600">
+                {group.label}
+              </p>
+              <div className="space-y-1">
+                {group.items.map((item) => (
+                  <NavLink
+                    key={item.label}
+                    to={item.to}
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                      `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition ${
+                        isActive
+                          ? "bg-white/[0.06] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                          : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
+                      }`
+                    }
+                  >
+                    {({ isActive }) => (
+                      <>
+                        <span
+                          className={`absolute inset-y-2 left-0 w-[2px] rounded-full bg-[linear-gradient(180deg,#907cff,#6a36fb)] transition-opacity ${
+                            isActive ? "opacity-100" : "opacity-0"
+                          }`}
+                        />
+                        <span
+                          className={`transition ${
+                            isActive
+                              ? "text-[#b8a7ff] drop-shadow-[0_0_10px_rgba(144,124,255,0.5)]"
+                              : "text-zinc-500 group-hover:text-zinc-300"
+                          }`}
+                        >
+                          {item.icon}
+                        </span>
+                        {item.label}
+                      </>
+                    )}
+                  </NavLink>
+                ))}
               </div>
-            ) : (
-              <NavLink
-                key={item.label}
-                to={item.to}
-                onClick={onClose}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition ${
-                    isActive
-                      ? "bg-zinc-900 text-zinc-50"
-                      : "text-zinc-400 hover:bg-zinc-900/60 hover:text-zinc-100"
-                  }`
-                }
-              >
-                {item.icon}
-                {item.label}
-              </NavLink>
-            )
-          )}
+            </div>
+          ))}
+
+          <div>
+            <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-600">
+              Account
+            </p>
+            <div className="flex cursor-not-allowed items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-zinc-600">
+              <span className="flex items-center gap-3">
+                {icons.settings}
+                Settings
+              </span>
+              <span className="rounded-full border border-white/[0.07] px-2 py-0.5 text-[9px] uppercase tracking-[0.12em] text-zinc-600">
+                Soon
+              </span>
+            </div>
+          </div>
         </nav>
 
-        <div className="border-t border-zinc-800 p-4">
-          <div className="mb-3 flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-sm font-semibold text-zinc-200">
+        <div className="relative border-t border-white/[0.06] p-4">
+          <div className="mb-3 flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[linear-gradient(140deg,#907cff,#6a36fb)] text-sm font-semibold text-white ring-1 ring-white/20">
               {user?.name?.charAt(0).toUpperCase() || "?"}
             </span>
             <div className="min-w-0">
               <p className="truncate text-sm font-medium text-zinc-100">
                 {user?.name}
               </p>
-              <p className="truncate text-xs text-zinc-500">{user?.email}</p>
+              <p className="truncate text-[11px] text-zinc-500">{user?.email}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full rounded-lg border border-zinc-800 px-3 py-2 text-sm text-zinc-300 transition hover:border-zinc-700 hover:bg-zinc-900 hover:text-zinc-100"
+            className="w-full rounded-xl border border-white/[0.08] bg-white/[0.02] px-3 py-2 text-sm text-zinc-300 transition hover:border-[#907cff]/35 hover:bg-[#907cff]/10 hover:text-white"
           >
-            Logout
+            Log out
           </button>
+          <p className="mt-3 text-center text-[10px] uppercase tracking-[0.22em] text-zinc-600">
+            v1.0 · Final year build
+          </p>
         </div>
       </aside>
     </>

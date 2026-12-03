@@ -1,20 +1,339 @@
 @import "tailwindcss";
 
-* {
-  box-sizing: border-box;
+/*
+ * DevFlow AI design tokens.
+ *
+ * The palette is tuned to a CareerZenith-style near-black + violet:
+ *   background  #050507 / #0A090D
+ *   surface     #0D0D0F
+ *   accent      #907CFF  (soft violet)
+ *   accent deep #6A36FB
+ *   accent warm #CB7BFF
+ *
+ * Redefining Tailwind's `zinc` and `indigo` scales here means every existing
+ * `bg-zinc-950`, `text-indigo-400`, etc. across the app picks up the new theme
+ * automatically, without touching page logic.
+ */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-accent: #907cff;
+  --color-accent-strong: #6a36fb;
+  --color-accent-soft: #cb7bff;
+  --color-ink: #050507;
+  --color-surface: #0d0d0f;
+
+  /* Zinc → near-black neutrals with a cool violet cast */
+  --color-zinc-50: #fafaff;
+  --color-zinc-100: #f1f2f6;
+  --color-zinc-200: #dfe2ea;
+  --color-zinc-300: #c9cdd8;
+  --color-zinc-400: #aab0c0;
+  --color-zinc-500: #71768a;
+  --color-zinc-600: #4b4e5f;
+  --color-zinc-700: #2a2a35;
+  --color-zinc-800: #1b1b23;
+  --color-zinc-900: #0d0d0f;
+  --color-zinc-950: #0a090d;
+
+  /* Indigo → CareerZenith violet */
+  --color-indigo-50: #f4f1ff;
+  --color-indigo-100: #eae5ff;
+  --color-indigo-200: #d8ccff;
+  --color-indigo-300: #c0adff;
+  --color-indigo-400: #ae96ff;
+  --color-indigo-500: #907cff;
+  --color-indigo-600: #7c5cf0;
+  --color-indigo-700: #6a36fb;
+  --color-indigo-800: #5726cf;
+  --color-indigo-900: #38208a;
+  --color-indigo-950: #17132b;
+
+  /* Violet companions */
+  --color-violet-300: #e0b8ff;
+  --color-violet-400: #cb7bff;
+  --color-violet-500: #b45cff;
+  --color-violet-600: #9b3fe8;
+  --color-violet-950: #1d1230;
+
+  --animate-df-float: df-float 9s ease-in-out infinite;
+  --animate-df-drift: df-drift 26s ease-in-out infinite;
+  --animate-df-rise: df-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-df-pulse: df-pulse 2.6s ease-in-out infinite;
 }
 
-body {
-  margin: 0;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  background: #09090b;
-  color: #fafafa;
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: #050507;
+    background-image:
+      radial-gradient(1100px 620px at 12% -12%, rgba(144, 124, 255, 0.13), transparent 62%),
+      radial-gradient(900px 520px at 100% 0%, rgba(106, 54, 251, 0.1), transparent 58%),
+      radial-gradient(800px 500px at 50% 120%, rgba(203, 123, 255, 0.06), transparent 60%);
+    background-attachment: fixed;
+    color: #f1f2f6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(144, 124, 255, 0.35);
+    color: #ffffff;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a35 transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #26262f;
+    border: 2px solid #050507;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a47;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
+/* ---------- Surfaces ---------- */
+
+.df-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(130% 120% at 0% 0%, rgba(144, 124, 255, 0.07), transparent 55%),
+    linear-gradient(180deg, rgba(20, 20, 27, 0.92) 0%, rgba(10, 10, 14, 0.96) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.df-card-interactive {
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.df-card-interactive:hover {
+  border-color: rgba(144, 124, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 60px -32px rgba(106, 54, 251, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Gradient hairline border for hero / auth panels */
+.df-ring {
+  position: relative;
+}
+
+.df-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    140deg,
+    rgba(144, 124, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.06) 38%,
+    rgba(255, 255, 255, 0.02) 62%,
+    rgba(203, 123, 255, 0.4) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.df-hero {
+  background:
+    radial-gradient(70% 130% at 12% 0%, rgba(144, 124, 255, 0.2), transparent 58%),
+    radial-gradient(55% 110% at 100% 10%, rgba(203, 123, 255, 0.12), transparent 60%),
+    radial-gradient(60% 100% at 60% 120%, rgba(106, 54, 251, 0.16), transparent 65%),
+    linear-gradient(180deg, rgba(18, 17, 26, 0.96) 0%, rgba(7, 7, 11, 0.98) 100%);
+}
+
+/* ---------- Text & accents ---------- */
+
+.df-text-gradient {
+  background: linear-gradient(100deg, #ffffff 0%, #ece7ff 34%, #b8a7ff 66%, #907cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.df-glow {
+  box-shadow:
+    0 0 0 1px rgba(144, 124, 255, 0.18),
+    0 18px 50px -18px rgba(106, 54, 251, 0.75);
+}
+
+.df-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 0%, #000 35%, transparent 100%);
+}
+
+.df-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 20%, transparent 78%);
+}
+
+.df-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(6, 6, 9, 0.85);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: #f1f2f6;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.df-input::placeholder {
+  color: #5d6070;
+}
+
+.df-input:focus {
+  border-color: rgba(144, 124, 255, 0.7);
+  background: rgba(9, 9, 14, 0.95);
+  box-shadow: 0 0 0 4px rgba(144, 124, 255, 0.12);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes df-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes df-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes df-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes df-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes df-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.df-rise {
+  animation: df-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.df-rise-1 {
+  animation-delay: 0.05s;
+}
+
+.df-rise-2 {
+  animation-delay: 0.12s;
+}
+
+.df-rise-3 {
+  animation-delay: 0.2s;
+}
+
+.df-dot-live {
+  animation: df-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

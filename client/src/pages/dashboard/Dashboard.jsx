@@ -10,6 +10,33 @@ import StatCard from "../../components/common/StatCard";
 import { useAuth } from "../../context/AuthContext";
 import { getProjects } from "../../services/projectService";
 
+const quickActions = [
+  {
+    to: "/ai-assistant",
+    glyph: "✦",
+    title: "AI Assistant",
+    description: "Ask about this project, with cited answers.",
+  },
+  {
+    to: "/code-review",
+    glyph: "</>",
+    title: "Code Review",
+    description: "Score and fix issues in a snippet.",
+  },
+  {
+    to: "/documentation",
+    glyph: "▤",
+    title: "API Docs",
+    description: "Generate structured endpoint docs.",
+  },
+  {
+    to: "/task-generator",
+    glyph: "⚡",
+    title: "Task Generator",
+    description: "Turn a feature idea into task lists.",
+  },
+];
+
 const Dashboard = () => {
   const { user } = useAuth();
 
@@ -37,9 +64,25 @@ const Dashboard = () => {
   }, [loadProjects]);
 
   const stats = [
-    { label: "Projects", value: projects.length },
-    { label: "Tasks", value: "—", to: "/tasks", actionLabel: "View tasks" },
-    { label: "Open Bugs", value: "—", to: "/bugs", actionLabel: "View Bug Tracker" },
+    {
+      label: "Projects",
+      value: projects.length,
+      hint: "Workspaces you own",
+    },
+    {
+      label: "Tasks",
+      value: "—",
+      to: "/tasks",
+      actionLabel: "View tasks",
+      hint: "Across all projects",
+    },
+    {
+      label: "Open bugs",
+      value: "—",
+      to: "/bugs",
+      actionLabel: "Open tracker",
+      hint: "Tracked issues",
+    },
   ];
 
   const recentProjects = projects.slice(0, 3);
@@ -51,66 +94,167 @@ const Dashboard = () => {
     return "Good evening";
   })();
 
-  return (
-    <div className="space-y-8">
-      <div className="relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-gradient-to-br from-zinc-950 via-zinc-950 to-indigo-950/30 p-6 shadow-[0_40px_120px_-80px_rgba(99,102,241,0.8)] sm:p-8">
-        <div className="pointer-events-none absolute -top-24 right-[-60px] h-[280px] w-[280px] rounded-full bg-indigo-500/20 blur-[160px]" />
-        <div className="pointer-events-none absolute -bottom-24 left-[-80px] h-[260px] w-[260px] rounded-full bg-violet-500/15 blur-[160px]" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent" />
+  const firstName = user?.name?.split(" ")[0] || "developer";
 
-        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+  return (
+    <div className="space-y-9">
+      {/* Hero */}
+      <section className="df-hero df-ring df-rise relative overflow-hidden rounded-3xl border border-white/[0.07] p-6 shadow-[0_50px_140px_-80px_rgba(106,54,251,0.9)] sm:p-9">
+        <div className="pointer-events-none absolute inset-0 df-dots opacity-30" />
+        <div className="pointer-events-none absolute -top-24 right-[-60px] h-[300px] w-[300px] rounded-full bg-[#6a36fb]/25 blur-[130px] animate-df-drift" />
+        <div className="pointer-events-none absolute -bottom-28 left-[-80px] h-[280px] w-[280px] rounded-full bg-[#907cff]/18 blur-[130px] animate-df-drift [animation-delay:-10s]" />
+
+        <div className="relative grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
           <div>
-            <p className="text-xs uppercase tracking-[0.4em] text-indigo-300/80">
-              DevFlow AI
-            </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl">
-              {greeting}, {user?.name}
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#907cff]/25 bg-[#907cff]/10 px-3 py-1 text-[11px] font-medium text-[#c0adff]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#907cff] df-dot-live" />
+              Project-aware AI workspace
+            </span>
+
+            <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-[2.6rem]">
+              {greeting},{" "}
+              <span className="df-text-gradient">{firstName}.</span>
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-              AI-powered developer workspace to plan, track, review, document, and debug
-              your projects — all in one place.
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">
+              Plan, track, review and document your project in one focused
+              workspace — with an assistant that already knows the context.
             </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Button onClick={() => setIsModalOpen(true)}>
+                <span aria-hidden="true" className="text-base leading-none">
+                  +
+                </span>
+                New Project
+              </Button>
+              <Link
+                to="/ai-assistant"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.03] px-4 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-[#907cff]/40 hover:bg-[#907cff]/10 hover:text-white"
+              >
+                Ask the assistant
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button onClick={() => setIsModalOpen(true)}>+ New Project</Button>
-            <Link
-              to="/ai-assistant"
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-800 px-4 py-2 text-sm font-medium text-zinc-200 transition hover:border-indigo-500/60 hover:text-indigo-200"
-            >
-              Ask AI Assistant
-            </Link>
+
+          {/* Context panel */}
+          <div className="df-card relative hidden rounded-2xl p-4 lg:block">
+            <div className="flex items-center justify-between">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                Assistant context
+              </p>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+                <span className="h-1 w-1 rounded-full bg-emerald-400 df-dot-live" />
+                Live
+              </span>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              {[
+                "Project-scoped retrieval",
+                "Schema-validated output",
+                "Answers with citations",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-2.5 text-sm text-zinc-300">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full border border-[#907cff]/30 bg-[#907cff]/10 text-[10px] text-[#c0adff]">
+                    ✓
+                  </span>
+                  {item}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-4 rounded-xl border border-white/[0.06] bg-black/25 p-3">
+              <div className="flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#907cff]/70" />
+                <span className="h-1.5 w-1.5 rounded-full bg-white/15" />
+                <span className="h-1.5 w-1.5 rounded-full bg-white/10" />
+                <span className="ml-auto font-mono text-[10px] text-zinc-500">
+                  grounded · json
+                </span>
+              </div>
+              <p className="mt-2.5 font-mono text-[11px] leading-relaxed text-zinc-500">
+                <span className="text-[#b8a7ff]">retrieve</span>
+                <span className="text-zinc-600">(</span>project_id
+                <span className="text-zinc-600">) → </span>
+                <span className="text-[#b8a7ff]">answer</span>
+                <span className="text-zinc-600">(</span>citations
+                <span className="text-zinc-600">)</span>
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Stats */}
+      <div className="df-rise df-rise-1 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="relative overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/70 p-5 transition hover:border-indigo-500/60"
-          >
-            <div className="pointer-events-none absolute -top-10 right-[-40px] h-[180px] w-[180px] rounded-full bg-indigo-500/10 blur-[120px]" />
-            <StatCard
-              label={stat.label}
-              value={stat.value}
-              to={stat.to}
-              actionLabel={stat.actionLabel}
-            />
-          </div>
+          <StatCard key={stat.label} {...stat} />
         ))}
       </div>
 
-      <section>
-        <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-400">
-            Recent Projects
-          </h3>
+      {/* Quick AI tools */}
+      <section className="df-rise df-rise-2">
+        <div className="mb-4 flex items-end justify-between">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500">
+              AI Studio
+            </p>
+            <h3 className="mt-1 font-display text-lg font-semibold text-zinc-100">
+              Jump into a tool
+            </h3>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {quickActions.map((action) => (
+            <Link
+              key={action.to}
+              to={action.to}
+              className="df-card df-card-interactive group flex flex-col gap-3 p-4"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#907cff]/25 bg-[linear-gradient(140deg,rgba(144,124,255,0.18),rgba(106,54,251,0.08))] font-mono text-sm font-semibold text-[#c0adff] transition group-hover:border-[#907cff]/50">
+                {action.glyph}
+              </span>
+              <div>
+                <p className="font-display text-sm font-semibold text-zinc-100">
+                  {action.title}
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-zinc-500">
+                  {action.description}
+                </p>
+              </div>
+              <span className="mt-auto inline-flex items-center gap-1 text-xs font-medium text-[#b8a7ff]">
+                Open
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Recent projects */}
+      <section className="df-rise df-rise-3">
+        <div className="mb-4 flex items-end justify-between">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500">
+              Workspace
+            </p>
+            <h3 className="mt-1 font-display text-lg font-semibold text-zinc-100">
+              Recent projects
+            </h3>
+          </div>
           {projects.length > 0 ? (
             <Link
               to="/projects"
-              className="text-sm font-medium text-indigo-400 transition hover:text-indigo-300"
+              className="inline-flex items-center gap-1 text-sm font-medium text-[#b8a7ff] transition hover:text-white"
             >
-              View all
+              View all <span aria-hidden="true">→</span>
             </Link>
           ) : null}
         </div>
