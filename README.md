@@ -414,15 +414,9 @@ Potential next steps: finish the codebase module, add a GitHub Actions workflow,
 
 ---
 
-## Documentation
+## Architecture notes
 
-| Document | Contents |
-| --- | --- |
-| [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) | Full product report: requirements, architecture, data model, RAG design, testing, limitations |
-| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | Timed 5–7 minute product walkthrough with failure fallbacks |
-| [`docs/VIVA_QA.md`](docs/VIVA_QA.md) | Design Q&A with answers and key numbers |
-| [`docs/DevFlow_AI_Interview_Prep.pdf`](docs/DevFlow_AI_Interview_Prep.pdf) | Printable 24-page interview guide: briefs, stack rationale, 40 Q&A, 12 scenarios, cheat sheet |
-| [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md) | Launch-day plan, safety pass, and packaging |
+The API is a layered Express app: routes → controllers → services → Mongoose models. AI features share one client wrapper that enforces JSON schemas, timeouts and typed errors, so a malformed model response never reaches the UI. Retrieval scores project-scoped document chunks in Node and injects them as fenced, untrusted evidence.
 
 ---
 
